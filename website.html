@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nova — Minimal Business Landing</title>
+  <meta name="description" content="Nova — a minimal, responsive business landing page built with only HTML & CSS.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa7c7; --text:#eef4ff; --accent:#6ea8fe; --accent-2:#7de3d1; --glass: rgba(255,255,255,0.04);
+      --radius:14px; --gap:20px; --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial; background:linear-gradient(180deg,var(--bg) 0%, #071021 100%); color:var(--text); -webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--maxw);margin:36px auto;padding:28px}
+
+    /* NAV */
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;font-weight:700;color:#042;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+    nav ul{display:flex;gap:12px;list-style:none;margin:0;padding:0}
+    nav a{padding:8px 12px;border-radius:999px;color:var(--muted);font-weight:600}
+    nav a:hover{color:var(--text);background:var(--glass)}
+    .cta{padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#042;font-weight:700}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;margin-top:28px}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:18px;padding:28px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 10px 40px rgba(2,6,23,.6)}
+    h1{font-size:40px;margin:0 0 12px;line-height:1.02}
+    p.lead{margin:0 0 18px;color:var(--muted);max-width:58ch}
+    .hero-actions{display:flex;gap:12px}
+    .btn{padding:12px 16px;border-radius:12px;font-weight:700;background:transparent;border:1px solid rgba(255,255,255,0.06)}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#042;border:none}
+
+    /* FEATURES */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+    .feature{background:var(--card);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .feature h3{margin:0 0 8px;font-size:16px}
+    .feature p{margin:0;color:var(--muted);font-size:14px}
+
+    /* GALLERY */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+    .tile{height:140px;border-radius:12px;background:linear-gradient(135deg, rgba(110,168,254,0.12), rgba(125,227,209,0.06));display:grid;place-items:center;color:var(--muted);font-weight:600;border:1px dashed rgba(255,255,255,0.03)}
+
+    /* PRICING */
+    .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+    .plan{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04)}
+    .price{font-size:28px;font-weight:800;margin:10px 0}
+    .plan ul{margin:0;padding-left:18px;color:var(--muted)}
+
+    /* FOOTER */
+    footer{margin-top:36px;padding:22px;border-radius:12px;background:rgba(255,255,255,0.02);display:flex;justify-content:space-between;align-items:center}
+    footer small{color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width: 960px){
+      .hero{grid-template-columns:1fr;}
+      .features,.gallery,.pricing{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width: 600px){
+      nav ul{display:none}
+      .wrap{padding:16px;margin:12px}
+      h1{font-size:28px}
+      .features,.gallery,.pricing{grid-template-columns:1fr}
+    }
+
+    /* Print styles */
+    @media print{
+      body{background:#fff;color:#000}
+      .logo,.cta{display:none}
+      header,footer{display:none}
+      .wrap{margin:0;padding:0}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">N</div>
+        <div>
+          <div style="font-weight:700">Nova</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:2px">Minimal business landing</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="cta" href="#contact">Get in touch</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card">
+          <h1>Design delightful products. Build confident teams.</h1>
+          <p class="lead">Nova helps small teams ship quality web experiences quickly — with clear priorities and a simple process. This template is built using only HTML & CSS and is fully responsive.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#pricing">Get Started</a>
+            <a class="btn" href="#features">Explore</a>
+          </div>
+          <div class="features" id="features">
+            <div class="feature">
+              <h3>Fast to launch</h3>
+              <p>Lightweight markup and modular layout makes customization easy.</p>
+            </div>
+            <div class="feature">
+              <h3>Accessible</h3>
+              <p>High contrast, clear typography, and logical structure for screen readers.</p>
+            </div>
+            <div class="feature">
+              <h3>Responsive</h3>
+              <p>Layouts adapt from large screens to mobile devices without extra code.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div style="background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);">
+            <h3 style="margin-top:0">Why Nova?</h3>
+            <p style="color:var(--muted);margin-bottom:12px">A starter landing page perfect for agencies, freelancers, or product teams who want a professional presence with minimal fuss.</p>
+            <div style="display:flex;gap:10px;flex-direction:column">
+              <div style="padding:10px;border-radius:10px;background:rgba(255,255,255,0.02);font-weight:600">Launch in minutes</div>
+              <div style="padding:10px;border-radius:10px;background:rgba(255,255,255,0.02);font-weight:600">Print friendly</div>
+            </div>
+          </div>
+
+          <div style="margin-top:18px;background:rgba(255,255,255,0.02);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)">
+            <h4 style="margin:6px 0">Quick stats</h4>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <div style="padding:8px;background:rgba(255,255,255,0.02);border-radius:8px;font-weight:700">99% Uptime</div>
+              <div style="padding:8px;background:rgba(255,255,255,0.02);border-radius:8px;font-weight:700">24/7 Support</div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="gallery" id="gallery" aria-label="Gallery">
+        <div class="tile">Feature Preview</div>
+        <div class="tile">Dashboard</div>
+        <div class="tile">Mobile View</div>
+        <div class="tile">Design System</div>
+        <div class="tile">Workflow</div>
+        <div class="tile">Integrations</div>
+      </section>
+
+      <section class="pricing" id="pricing" aria-label="Pricing">
+        <div class="plan">
+          <h3>Starter</h3>
+          <div class="price">Free</div>
+          <p style="color:var(--muted)">Great for individuals getting started.</p>
+          <ul>
+            <li>Basic features</li>
+            <li>Community support</li>
+            <li>1 project</li>
+          </ul>
+        </div>
+        <div class="plan">
+          <h3>Pro</h3>
+          <div class="price">₹499 / mo</div>
+          <p style="color:var(--muted)">For freelancers and small teams.</p>
+          <ul>
+            <li>Unlimited projects</li>
+            <li>Priority support</li>
+            <li>Team seats</li>
+          </ul>
+        </div>
+        <div class="plan">
+          <h3>Enterprise</h3>
+          <div class="price">Contact</div>
+          <p style="color:var(--muted)">Custom plans for organizations.</p>
+          <ul>
+            <li>Dedicated account</li>
+            <li>Service level agreement</li>
+            <li>Custom integrations</li>
+          </ul>
+        </div>
+      </section>
+
+      <section style="margin-top:26px;padding:18px;border-radius:12px;background:rgba(255,255,255,0.01);border:1px solid rgba(255,255,255,0.03)" id="contact">
+        <h2 style="margin-top:0">Contact</h2>
+        <p style="color:var(--muted);margin-top:6px">Interested in using Nova for your next project? Reach out via email or phone — this demo page is static and uses no scripts.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+          <div style="padding:12px;border-radius:10px;background:rgba(255,255,255,0.02)">Email: hello@nova.example</div>
+          <div style="padding:12px;border-radius:10px;background:rgba(255,255,255,0.02)">Phone: +91 99999 99999</div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <small>© <span id="yr">2025</span> Nova — Built with HTML & CSS</small>
+      <small style="color:var(--muted)">Made for quick demos and portfolios</small>
+    </footer>
+  </div>
+</body>
+</html>
